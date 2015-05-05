@@ -16,7 +16,7 @@ to use [trimmomatic](http://www.usadellab.org/cms/index.php?page=trimmomatic) to
 ```
 trimmomatic PE -phred33 SRR453566_1.fastq SRR453566_2.fastq SRR453566_P1.fastq SRR453566_U1.fastq SRR453566_P2.fastq SRR453566_U2.fastq LEADING:20 TRAILING:20 MINLEN:50
 ```
-P here means paired and U means unpaired. We will ignore the unpaired reads for the reminder of this tutorial.
+P here means paired and U means unpaired. We will ignore the unpaired reads for the remainder of this tutorial.
 
 ## Perform the de novo assembly ##
 
