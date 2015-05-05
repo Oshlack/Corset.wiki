@@ -1,6 +1,6 @@
 # Most Recent/Recommended Version #
 
-  * corset 1.04 ([source](https://googledrive.com/host/0B1FwZagazjpcc0JLZWllcFlwUXc/corset-1.04.tar.gz)) - from 21st December 2014 (bug fix to allow compilation against samtools 1.1 and lower, otherwise identical to corset 1.03)
+  * corset 1.04 ([source](https://github.com/Oshlack/Corset/archive/version-1.04.tar.gz)) - from 21st December 2014 (bug fix to allow compilation against samtools 1.1 and lower, otherwise identical to corset 1.03)
 
   * corset 1.03 ([linux64 binary](https://github.com/Oshlack/Corset/releases/download/version-1.03/corset-1.03-linux64.tar.gz)) - from 10th September 2014 (bug fix to allow compilation against samtools 1.0 and lower)
 
