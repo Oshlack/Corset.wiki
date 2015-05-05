@@ -6,13 +6,13 @@ Corset is a command-line software program to go from a de novo transcriptome ass
 
   * A full example pipeline to go from RNA-Seq reads to differential gene expression results on non-model organisms is also provided [here](Example).
 
-  * Questions should be posted to our new [google group](https://groups.google.com/forum/#!forum/corset-project)
+  * Questions should be posted to our [google group](https://groups.google.com/forum/#!forum/corset-project)
 
 Authors: Nadia M. Davidson and Alicia Oshlack
 
 ## News ##
 
-**May 5th 2015**: Because google code is shutting down, we've moved out webpage to gitHub. The google group will remain where it is.
+**May 5th 2015**: Because google code is shutting down, we've moved out webpage to gitHub. The [google group](https://groups.google.com/forum/#!forum/corset-project) will remain where it is.
 
 **July 26th 2014**: [Our paper](http://genomebiology.com/2014/15/7/410/abstract) is now out at Genome Biology
 
