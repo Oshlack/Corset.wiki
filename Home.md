@@ -12,6 +12,9 @@ Authors: Nadia M. Davidson and Alicia Oshlack
 
 ## News ##
 
-**July 11th 2014**: We are finally ready to release [corset version 1.00!](Download) This version has some major improvements to the amount of memory used and some minor improvements for speed. Please keep giving feedback on the google group.
+**May 5th 2015**: Because google code is shutting down, we've moved out webpage to gitHub. The google group will remain where it is.
 
 **July 26th 2014**: [Our paper](http://genomebiology.com/2014/15/7/410/abstract) is now out at Genome Biology
+
+**July 11th 2014**: We are finally ready to release [corset version 1.00!](Download) This version has some major improvements to the amount of memory used and some minor improvements for speed. Please keep giving feedback on the google group.
+
