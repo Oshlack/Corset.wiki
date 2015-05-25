@@ -93,6 +93,12 @@ count_data<-read.delim("counts.txt",row.names=1)
 group<-factor(c(1,1,1,2,2,2))
 
 dge<-DGEList(counts=count_data,group=group)
+
+#Optional: Exclude rows with fewer than 1 read per million in at least 3 samples
+#and re-populate dge with filtered records + update library sizes:
+keep <- rowSums(cpm(dge)>1) >= 3
+dge <- dge[keep,,keep.lib.sizes=FALSE]
+
 dge<-calcNormFactors(dge)
 dge<-estimateCommonDisp(dge)
 dge<-estimateTagwiseDisp(dge)
@@ -106,7 +112,7 @@ topTags(results)
 
 Clusters of interest can then be examined further and annotated.
 
-Adam Taranto has a written a nice python script to help with this ( [fetchClusterSeqs.py](https://github.com/Adamtaranto/Corset-tools)). It will take the output for corset, the assembled fasta file and file containing a list of clusters of interest, and generate a new fasta file containing only the contigs of interest (with their cluster ID appended to the contig ID).
+Adam Taranto has a written a nice python script to help with this ( [fetchClusterSeqs.py](https://github.com/Adamtaranto/Corset-tools)). It will take the output from corset (clusters.txt), the assembly fasta file, and a file containing a list of clusters of interest, and generate a new fasta file containing only the contigs of interest (with their cluster ID appended to the contig ID).
 
 So, for example, you could output all the differentially expressed clustered found using edgeR. In R:
 ```
@@ -120,6 +126,8 @@ Extract the contig sequences (assuming the python script is in the same director
 ./fetchClusterSeqs.py -i Trinity.fasta -t clusters_of_interest.txt -o contigs_of_interest.fasta -c clusters.txt
 ```
 and then run [blast2GO](https://www.blast2go.com/) on the file `contigs_of_interest.fasta` to work out what the genes were.
+
+Note: You may have greater success in annotating these transcripts if you first predict an optimal ORF (based on homology to related species or conserved prodein domains) using a tool such as [Transdecoder](https://transdecoder.github.io/).
 
 ## Bpipe Pipeline ##
 
