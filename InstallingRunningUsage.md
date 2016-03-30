@@ -42,12 +42,12 @@ corset *.bam
 
 The inputs should be one bam files for each sample. The bam files should have been produced by multi-mapping the reads to the transcriptome. For example with bowtie/bowtie2 you should use the parameter --all (or -k with a large number).
 
-The usage information provided by corset is:
+The usage information provided by corset (version 1.05) is:
 ```
 
 Usage: corset [options] <input bam files>
 
-input bam files:
+Input bam files:
 	 The input files should be multi-mapped bam files. They can be single, paired-end or mixed
 	 and do not need to be indexed. A space separated list should be given.
 	 e.g. corset sample1.bam sample2.bam sample3.bam
@@ -57,7 +57,7 @@ input bam files:
 	 been mapped twice or more, you can used a comma separated list like below:
 	 corset sample1_Trinity.bam,sample1_Oases.bam sample2_Trinity.bam,sample2_Oases.bam ...
 
-options are:
+Options are:
 
 	 -d <double list> A comma separated list of distance thresholds. The range must be
 	                  between 0 and 1. e.g -d 0.4,0.5. If more than one distance threshold
@@ -66,8 +66,8 @@ options are:
 	                  Default: 0.3
 
 	 -D <double>      The value used for thresholding the log likelihood ratio. The default
-	                  value will depend on the number of degrees of freedom (which is 1 - the
-	                  number of groups). By default D = 17.5 + 2.5 * ndf, which corresponds
+	                  value will depend on the number of degrees of freedom (which is the
+	                  number of groups -1). By default D = 17.5 + 2.5 * ndf, which corresponds
 	                  approximately to a p-value threshold of 10^-5, when there are fewer than
 	                  10 groups.
 
@@ -84,19 +84,31 @@ options are:
 	                  <prefix>-counts.txt and <prefix>-clusters.txt. Default filenames are:
 	                  counts.txt and clusters.txt
 
-	 -f <true/false>  Specifies whether the outputfiles should be overwritten if they already exist.
+	 -f <true/false>  Specifies whether the output files should be overwritten if they already exist.
 	                  Default: false
 
 	 -n <string list> Specifies the sample names to be used in the header of the output count file.
 	                  This should be a comma separated list without spaces.
 	                  e.g. -n Group1-ReplicateA,Group1-ReplicateB,Group2-ReplicateA etc.
 	                  Default: the input filenames will be used.
+
+	 -r <true/true-stop/false>
+	                  Output a file summarising the read alignments. This may be used if you
+	                  would like to read the bam files and run the clustering in seperate runs
+	                  of corset. e.g. to read input bam files in parallel. The output will be the
+	                  bam filename appended with .corset-reads.
+	                  Default: false
+
+	 -i <bam/corset>  The input file type. Use -i corset, if you previously ran
+	                  corset with the -r option and would like to restart using those
+	                  read summary files. Running with -i corset will switch off the -r option.
+	                  Default: bam
+
+Citation: Nadia M. Davidson and Alicia Oshlack, Corset: enabling differential gene expression
+          analysis for de novo assembled transcriptomes, Genome Biology 2014, 15:410
 ```
 
-
-
-
-# Output #
+#Output#
 
 By default corset will output two files: `clusters.txt` and  `counts.txt`. If you have specified multiple
 distance thresholds, then the output will be of the form `clusters-<threshold>.txt` and  `counts-<threshold>.txt`.
