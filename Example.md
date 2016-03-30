@@ -75,11 +75,22 @@ You might want to delete the .sam files at this point if they take up too much s
 
 ## Run corset ##
 
-The first three files (in numeric order) belong to one experimental group in our example while the final three belong to another. Batch versus chemostat growing conditions. We provide this information to Corset to improve the power it has when splitting differentially expressed paralogs (the -g option below gives these groupings). We also provide a name: A1..B3, for each of the size sample, which will appear in the header of the counts file.
+The first three files (in numeric order) belong to one experimental group in our example while the final three belong to another. Batch versus chemostat growing conditions. We provide this information to Corset to improve the power it has when splitting differentially expressed paralogs (the -g option below gives these groupings). We also provide a name: A1..B3, for each of the size sample, which will appear in the header of the counts file. -n is an optional argument.
 
 ```
 corset -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 *.bam
 ```
+
+It is also possible to speed up corset by parallelising the part of corset that read in bam files (from version 1.05 up). Each bam file can be processed with corset concurrently and an intermediate read summary file output. These summary files are much faster for corset to read in than the original bam file. Below is a simple example which demonstrates how to use this feature in the bash shell:
+
+```
+for FILE in `ls *.bam` ; do
+   corset -r true-stop $FILE &
+done
+wait
+corset -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 -i corset *.corset-reads
+```
+This will start six corset jobs at once. Each job will process one bam file and output a file named <original bam name>.corset-reads. The jobs will stop before any clustering or counting is performed. The script then waits for all processes to finish, before running corset a final time using all the read summary files. This last job performs the clustering and counting.
 
 ## Run edgeR ##
 
