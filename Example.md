@@ -90,7 +90,7 @@ done
 wait
 corset -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 -i corset *.corset-reads
 ```
-This will start six corset jobs at once. Each job will process one bam file and output a file named <original bam name>.corset-reads. The jobs will stop before any clustering or counting is performed. The script then waits for all processes to finish, before running corset a final time using all the read summary files. This last job performs the clustering and counting.
+This will start six corset jobs at once. Each job will process one bam file and output a file named `<original bam name>.corset-reads`. The jobs will stop before any clustering or counting is performed. The script then waits for all processes to finish, before running corset a final time using all the read summary files. This last job performs the clustering and counting.
 
 ## Run edgeR ##
 
