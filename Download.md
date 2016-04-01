@@ -1,12 +1,14 @@
 # Most Recent/Recommended Version #
 
-  * corset 1.04 ([source](https://github.com/Oshlack/Corset/archive/version-1.04.tar.gz)) - from 21st December 2014 (bug fix to allow compilation against samtools 1.1 and lower, otherwise identical to corset 1.03)
-
-  * corset 1.03 ([linux64 binary](https://github.com/Oshlack/Corset/releases/download/version-1.03/corset-1.03-linux64.tar.gz)) - from 10th September 2014 (bug fix to allow compilation against samtools 1.0 and lower)
+  * [corset 1.05] (https://github.com/Oshlack/Corset/releases) - from 1st April 2016 (faster bam file reading - bam files can now be read in parallel!)
 
 For those with the Homebrew package manager for Mac OSX, you can install corset 1.04 with "brew tap homebrew/science" then "brew install corset". Thanks to Aurelien Mazurie for adding corset!
 
 # Older Versions #
+
+  * corset 1.04 ([source](https://github.com/Oshlack/Corset/archive/version-1.04.tar.gz)) - from 21st December 2014 (bug fix to allow compilation against samtools 1.1 and lower, otherwise identical to corset 1.03)
+
+  * corset 1.03 ([linux64 binary](https://github.com/Oshlack/Corset/releases/download/version-1.03/corset-1.03-linux64.tar.gz)) - from 10th September 2014 (bug fix to allow compilation against samtools 1.0 and lower)
 
   * corset 1.02 (<a href='https://docs.google.com/uc?export=download&id=0B1FwZagazjpcV0luTDZteHNPWXc'>source</a>) - from 4th August 2014 ( bug fix for mac compilation and addition of the command corset\_fasta\_ID\_changer for prefixing fasta file contig ids with cluster groups )
   * corset 1.00 ([source](https://docs.google.com/uc?export=download&id=0B1FwZagazjpcRFN2eVVxdXc5c0k)) - from 11th July 2014 (major improvements in memory efficiency over older versions).
