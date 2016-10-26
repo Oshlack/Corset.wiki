@@ -12,6 +12,8 @@ Authors: Nadia M. Davidson and Alicia Oshlack
 
 ## News ##
 
+**October 26th 2016**: Want to load your de novo assembled clusters into IGV and visualise read coverage? or find differential transcript usage? Check out our new method [Lace](https://github.com/Oshlack/Lace/wiki) and find out about [superTranscripts](http://biorxiv.org/content/early/2016/09/27/077750).
+
 **April 1st 2016**: New version of corset released [corset version 1.05](Download)
 
 **May 5th 2015**: Because google code is shutting down, we've moved out webpage to gitHub. The [google group](https://groups.google.com/forum/#!forum/corset-project) will remain where it is.
