@@ -49,9 +49,8 @@ corset *.bam
 
 The inputs should be one bam files for each sample. The bam files should have been produced by multi-mapping the reads to the transcriptome. For example with bowtie/bowtie2 you should use the parameter --all (or -k with a large number).
 
-The usage information provided by corset (version 1.05) is:
+The usage information provided by corset (version 1.06) is:
 ```
-
 Usage: corset [options] <input bam files>
 
 Input bam files:
@@ -110,6 +109,12 @@ Options are:
 	                  corset with the -r option and would like to restart using those
 	                  read summary files. Running with -i corset will switch off the -r option.
 	                  Default: bam
+
+	 -l <int>         If running with -i corset, this will filter out a link between contigs
+	                  if the link is supported by less than this many reads. Default: 1 (no filtering)
+
+	 -x <int>         If running with -i corset, this option will filter out reads that align to more
+	                  than x contigs. Default: no filtering
 
 Citation: Nadia M. Davidson and Alicia Oshlack, Corset: enabling differential gene expression
           analysis for de novo assembled transcriptomes, Genome Biology 2014, 15:410
