@@ -8,7 +8,14 @@ versions of gcc will run slower.
 
 # Installation #
 
-To install, please down load the tar ball from [here](Download). Unzip and untar the source code.
+To install, please down load the tar ball from [here](Download). Unzip and untar.
+
+## From the linux64 binary ##
+
+The corset program is already precompiled and you can run it as is, (e.g. by typing <path_to_corset>/corset). You can also copy corset to your bin directory or edit your PATH environmental variable to include <path_to_corset>, so it's automatically found without specifying the path.
+
+
+## From Source Code ##
 
 Run configure:
 ```
