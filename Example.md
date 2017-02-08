@@ -92,6 +92,12 @@ corset -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 -i corset *.corset-reads
 ```
 This will start six corset jobs at once. Each job will process one bam file and output a file named `<original bam name>.corset-reads`. The jobs will stop before any clustering or counting is performed. The script then waits for all processes to finish, before running corset a final time using all the read summary files. This last job performs the clustering and counting.
 
+As a side note, if you plan on assembling superTranscripts for each of your clusters so that you can look for differential transcript usage, you should run corset with the -D parameter set high. For example:
+```
+corset -D 99999999999 -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 -i corset *.corset-reads
+```
+This will ensure that transcripts within a gene with differential transcript usage are never split into different clusters. Then follow Step 4 onwards from the Lace instructions at https://github.com/Oshlack/Lace/wiki/Example%3A-Differential-Transcript-Usage-on-a-non-model-organism#step-4-create-your-supertranscripts-using-lace.
+
 ## Run edgeR ##
 
 [egdeR](http://www.bioconductor.org/packages/release/bioc/html/edgeR.html) is a bioconductor package in R which will be used to test the count data for significant differential expression. The snippet of
