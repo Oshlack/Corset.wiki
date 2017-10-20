@@ -120,7 +120,7 @@ Citation: Nadia M. Davidson and Alicia Oshlack, Corset: enabling differential ge
           analysis for de novo assembled transcriptomes, Genome Biology 2014, 15:410
 ```
 
-#Output#
+# Output #
 
 By default corset will output two files: `clusters.txt` and  `counts.txt`. If you have specified multiple
 distance thresholds, then the output will be of the form `clusters-<threshold>.txt` and  `counts-<threshold>.txt`.
