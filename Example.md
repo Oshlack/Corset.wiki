@@ -49,9 +49,24 @@ A couple of tricks in getting Trinity to work:
 
 ## Map reads back to the transcriptome ##
 
-Now you will need to align the reads back to the assembled transcriptome. You may use either Salmon for this (fastest option) or any regular aligner which produces bam files such as bowtie or bowtie2. Note that a splice aware aligner is not necessary or advised.
+Now you will need to align the reads back to the assembled transcriptome. You may use either salmon equivalence classes for this (fastest option) or any regular aligner which produces bam files such as bowtie or bowtie2. Note that a splice aware aligner is not necessary or advised.
 
-### Using Salmon ###
+### Using salmon ###
+
+[salmon](http://salmon.readthedocs.io/en/latest/index.html) is a fast aligner for quantifying transcript abundances. For the purposes of corset, we can use one of salmon's outputs called equivalence classes to cluster transcripts and provide gene-level abundances. To run salmon for corset, start by indexing the assembled transcriptome:
+```
+salmon index --index Trinity --transcripts Trinity.fasta
+```
+Then quantify the reads (it's very important to specify the --dumpEq flag, so the equivalence classes are output):
+```
+FILES=`ls SRR*_P1.fastq | sed 's/_P1.fastq//g'`
+for F in $FILES ; do
+        R1=${F}_P1.fastq
+        R2=${F}_P2.fastq
+        salmon quant --index Trinity --libType IU --dumpEq -1 $R1 -2 --output ${F}.out
+```
+The relevant files will be called eq_classes.txt in the subdirectory aux_info.
+You may want to adjust the salmon option for your own dataset, for example the library type or the number of threads.
 
 ### Using bowtie ###
 
