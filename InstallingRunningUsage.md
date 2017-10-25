@@ -49,7 +49,7 @@ corset *.bam
 
 The inputs should be one bam files for each sample. The bam files should have been produced by multi-mapping the reads to the transcriptome. For example with bowtie/bowtie2 you should use the parameter --all (or -k with a large number).
 
-The usage information provided by corset (version 1.06) is:
+The usage information provided by corset (version 1.07) is:
 ```
 Usage: corset [options] <input bam files>
 
@@ -105,19 +105,22 @@ Options are:
 	                  bam filename appended with .corset-reads.
 	                  Default: false
 
-	 -i <bam/corset>  The input file type. Use -i corset, if you previously ran
+	 -i <bam/corset/salmon_eq_classes>  The input file type. Use -i corset, if you previously ran
 	                  corset with the -r option and would like to restart using those
-	                  read summary files. Running with -i corset will switch off the -r option.
+	                  read summary files. Use salmon_eq_classes, if you aligned with salmon with
+	                  the flag --dumpEq and are passing corset the equivalent class files.
+	                  Running with either -i corset or salmon_eq_classes will switch off the -r option.
 	                  Default: bam
 
-	 -l <int>         If running with -i corset, this will filter out a link between contigs
+	 -l <int>         If running with -i corset or salmon_eq_classes, this will filter out a link between contigs
 	                  if the link is supported by less than this many reads. Default: 1 (no filtering)
 
-	 -x <int>         If running with -i corset, this option will filter out reads that align to more
-	                  than x contigs. Default: no filtering
+	 -x <int>         If running with -i corset or salmon_eq_classes, this option will filter out reads that
+	                  align to more than x contigs. Default: no filtering
 
 Citation: Nadia M. Davidson and Alicia Oshlack, Corset: enabling differential gene expression
           analysis for de novo assembled transcriptomes, Genome Biology 2014, 15:410
+
 ```
 
 # Output #
