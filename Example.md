@@ -117,17 +117,15 @@ for FILE in `ls *.bam` ; do
 done
 wait
 ```
-This will start six corset jobs at once. Each job will process one bam file and output a file named `<original bam name>.corset-reads`. The jobs will stop before any clustering or counting is performed. The script then waits for all processes to finish.
+This will start six concurrent corset jobs at once. Each job will process one bam file and output a file named `<original bam name>.corset-reads`. The jobs will stop before any clustering or counting is performed. The script then waits for all processes to finish.
 
-The corset read files can been be processed for clustering and counting in a similar manner to the salmon files:
+The corset files can been be processed for clustering and counting in a similar manner to the salmon files:
 ```
 corset -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 -i corset *.corset-reads
 ```
-Running corset on bam files like this (rather than in a single command) has a couple of advantages. Firstly, it makes it possible to parallelising the part of corset that read in bam files because each bam file can be processed with corset concurrently and an intermediate read summary file output. These summary files are much faster for corset to read in than the original bam file. Below is a simple example which demonstrates how to use this feature in the bash shell:
+Running corset on bam files like this (rather than in a single command) has a couple of advantages. Firstly, it makes it possible to parallelising the part of corset that reads in bam files because each can be processed concurrently (corset doesn't support multiple threads). Secondly, it makes re-running corset much faster if necessary, because equivalence class files are much faster for corset to read in than bam files. 
 
-
-
-As a side note, if you plan on assembling superTranscripts for each of your clusters so that you can look for differential transcript usage, you should run corset with the -D parameter set high. For example:
+As a side note, if you plan on assembling [superTranscripts](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-017-1284-1) for each of your clusters so that you can look for differential transcript usage, you should run corset with the -D parameter set high. For example:
 ```
 corset -D 99999999999 -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 -i corset *.corset-reads
 ```
