@@ -97,10 +97,7 @@ You might want to delete the .sam files at this point if they take up too much s
 
 ## Run corset ##
 
-
-corset -i salmon_eq_classes */aux_info/eq_classes.txt
-
-The first three sample files (in numeric order) belong to one experimental group in our example while the final three belong to another. Batch versus chemostat growing conditions. We provide this information to Corset to improve the power it has when splitting differentially expressed paralogs (the -g option below gives these groupings). We also provide a name: A1..B3, for each of the size sample, which will appear in the header of the counts file. -n is an optional argument and if -g is left off, corset assumes that every file belong to a separate group.
+The first three sample files (in numeric order) belong to one experimental group in our example while the final three belong to another. Batch versus chemostat growing conditions. We provide this information to Corset to improve the power it has when splitting differentially expressed paralogs (the -g option below gives these groupings). We also provide a name: A1..B3, for each of the size sample, which will appear in the header of the counts file. -n is an optional argument and if -g is left off, corset assumes that every file belong to a separate group. For bam files, run corset like so:
 
 ```
 corset -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 *.bam
@@ -110,22 +107,22 @@ or, if we aligned using salmon:
 corset -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 -i salmon_eq_classes SRR*/aux_info/eq_classes.txt
 ```
 
-Note that salmon input files provide equivalence class information (which tells us how many fragments align to a set of transcripts). Corset can also output equivalence class information, given one or more bam files (from version 1.05 up), like so:
+Note that salmon input files provide equivalence class information (which tells us how many fragments align to a set of transcripts). Corset can also output equivalence class information, given one or more bam file (from version 1.05 up), like so:
 ```
 for FILE in `ls *.bam` ; do
    corset -r true-stop $FILE &
 done
 wait
 ```
-This will start six concurrent corset jobs at once. Each job will process one bam file and output a file named `<original bam name>.corset-reads`. The jobs will stop before any clustering or counting is performed. The script then waits for all processes to finish.
+This will start six concurrent corset jobs at once. Each job will process one bam file and output a file named `<original bam name>.corset-reads`. The jobs will stop before any clustering or counting is performed. The script waits for all processes to finish.
 
 The corset files can been be processed for clustering and counting in a similar manner to the salmon files:
 ```
 corset -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 -i corset *.corset-reads
 ```
-Running corset on bam files like this (rather than in a single command) has a couple of advantages. Firstly, it makes it possible to parallelising the part of corset that reads in bam files because each can be processed concurrently (corset doesn't support multiple threads). Secondly, it makes re-running corset much faster if necessary, because equivalence class files are much faster for corset to read in than bam files. 
+Running corset on .bam then .corset-reads files like this (rather than in a single command) has a couple of advantages. Firstly, it makes it possible to parallelise the part of corset that reads in bam files because each can be processed concurrently (corset doesn't support multiple threads). Secondly, it makes re-running corset much faster if necessary, because equivalence class files are much faster for corset to read in than bam files. 
 
-As a side note, if you plan on assembling [superTranscripts](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-017-1284-1) for each of your clusters so that you can look for differential transcript usage, you should run corset with the -D parameter set high. For example:
+As a side note, if you plan on assembling [superTranscripts](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-017-1284-1) for each of your clusters so that you can look for differential transcript usage etc., you should run corset with the -D parameter set high. For example:
 ```
 corset -D 99999999999 -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 -i corset *.corset-reads
 ```
