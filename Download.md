@@ -1,10 +1,11 @@
 # Most Recent/Recommended Version #
 
-  * [corset 1.06] (https://github.com/Oshlack/Corset/releases) - from September 2016 (adds options to filter .corset-reads files to speed up the clustering)
+  * [corset 1.07] (https://github.com/Oshlack/Corset/releases) - from September 2017 (adds options to process salmon aligned reads using their equivalence classes)
 
 For those with the Homebrew package manager for Mac OSX, you can install corset 1.04 with "brew tap homebrew/science" then "brew install corset". Thanks to Aurelien Mazurie for adding corset!
 
 # Older Versions #
+  * [corset 1.06] (https://github.com/Oshlack/Corset/releases) - from September 2016 (adds options to filter .corset-reads files to speed up the clustering)
 
   * [corset 1.05] (https://github.com/Oshlack/Corset/releases) - from 1st April 2016 (faster bam file reading - bam files can now be read in parallel!)
 
