@@ -68,6 +68,7 @@ done
 ```
 The relevant files will be called eq_classes.txt in the subdirectory aux_info.
 You may want to adjust the salmon option for your own dataset, for example the library type or the number of threads.
+If you use the --validateMappings option, you must also use --hardFilter to switch off range-factorized equivalence classes.
 
 ### Using bowtie ###
 
