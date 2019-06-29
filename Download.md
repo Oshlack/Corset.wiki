@@ -1,6 +1,6 @@
 # Most Recent/Recommended Version #
 
-  * [corset 1.07] (https://github.com/Oshlack/Corset/releases) - from October 2017 (adds options to process salmon aligned reads using their equivalence classes)
+Please see [Releases](https://github.com/Oshlack/Corset/releases) for the most recent version of corset.
 
 For those with the Homebrew package manager for Mac OSX, you can install corset 1.04 with "brew tap homebrew/science" then "brew install corset". Thanks to Aurelien Mazurie for adding corset!
 
