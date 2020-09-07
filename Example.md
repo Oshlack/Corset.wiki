@@ -63,11 +63,10 @@ FILES=`ls SRR*_P1.fastq | sed 's/_P1.fastq//g'`
 for F in $FILES ; do
         R1=${F}_P1.fastq
         R2=${F}_P2.fastq
-        salmon quant --index Trinity --libType IU --dumpEq -1 $R1 -2 --output ${F}.out
+        salmon quant --index Trinity --libType IU --dumpEq --hardFilter --skipQuant -1 $R1 -2 --output ${F}.out
 done
 ```
-The relevant files will be called eq_classes.txt in the subdirectory aux_info.
-You may want to adjust the salmon option for your own dataset, for example the library type or the number of threads. However, do not use the --validateMappings option as this produces eq_classes.txt files which aren't compatible with corset.
+The relevant files will be called eq_classes.txt.gz in the subdirectory aux_info. You will need to unzip the eq_classes.txt file if it is gzipped. You may want to adjust the salmon option for your own dataset, for example the library type or the number of threads. However, do not use the --validateMappings option as this produces eq_classes.txt files which aren't compatible with corset.
 
 ### Using bowtie ###
 
