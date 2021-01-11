@@ -66,7 +66,7 @@ for F in $FILES ; do
         salmon quant --index Trinity --libType A --dumpEq --hardFilter --skipQuant -1 $R1 -2 $R2 --output ${F}.out
 done
 ```
-The relevant files will be called eq_classes.txt.gz in the subdirectory aux_info. You will need to unzip the eq_classes.txt file if it is gzipped. You may want to adjust the salmon option for your own dataset, for example the library type or the number of threads. However, do not use the --validateMappings option as this produces eq_classes.txt files which aren't compatible with corset.
+The relevant files will be called eq_classes.txt.gz in the subdirectory aux_info. You will need to unzip the eq_classes.txt file if it is gzipped. You may want to adjust the salmon option for your own dataset, for example the library type or the number of threads. However, you should ensure that range factorization is switched off (e.g. with --hardFilter) or the eq_classes.txt files will not be compatible with corset.
 
 ### Using bowtie ###
 
